@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ajithkumar Senthilkumar | IT Support Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --cyan: #00e5ff;
+      --magenta: #ff2d9b;
+      --yellow: #ffe83d;
+      --green: #39ff8e;
+      --purple: #b347ff;
+      --orange: #ff6b35;
+      --text: #e8e8f0;
+      --muted: #7878a0;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 20% 30%, rgba(0,229,255,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(255,45,155,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 10%, rgba(179,71,255,0.08) 0%, transparent 70%);
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: drift 12s ease-in-out infinite;
+    }
+    .orb-1 { width: 300px; height: 300px; background: rgba(0,229,255,0.15); top: 10%; left: 5%; animation-delay: 0s; }
+    .orb-2 { width: 250px; height: 250px; background: rgba(255,45,155,0.12); bottom: 15%; right: 5%; animation-delay: -4s; }
+    .orb-3 { width: 200px; height: 200px; background: rgba(179,71,255,0.10); top: 50%; left: 50%; animation-delay: -8s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(30px,-20px) scale(1.05); }
+      66% { transform: translate(-20px,30px) scale(0.95); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-name .line-1 { display: block; color: var(--text); }
+    .hero-name .line-2 {
+      display: block;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--magenta) 50%, var(--yellow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-desc {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #000;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(0,229,255,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.4); }
+
+    .btn-secondary {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .hero-stats {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.75s ease both;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--purple));
+    }
+
+    .exp-card:nth-child(2)::before { background: linear-gradient(180deg, var(--magenta), var(--orange)); }
+
+    .exp-card:hover { transform: translateX(6px); border-color: var(--cyan); }
+    .exp-card:nth-child(2):hover { border-color: var(--magenta); }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-role {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-size: 0.75rem;
+      color: var(--cyan);
+      background: rgba(0,229,255,0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      border: 1px solid rgba(0,229,255,0.2);
+      white-space: nowrap;
+    }
+
+    .exp-card:nth-child(2) .exp-period {
+      color: var(--magenta);
+      background: rgba(255,45,155,0.1);
+      border-color: rgba(255,45,155,0.2);
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: #a0a0c0;
+      line-height: 1.6;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+
+    .exp-card:nth-child(2) .exp-bullets li::before { color: var(--magenta); }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .skill-card-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Color variants */
+    .c-cyan   { background: rgba(0,229,255,0.1);   color: var(--cyan);    border: 1px solid rgba(0,229,255,0.2); }
+    .c-mag    { background: rgba(255,45,155,0.1);   color: var(--magenta); border: 1px solid rgba(255,45,155,0.2); }
+    .c-yellow { background: rgba(255,232,61,0.1);   color: var(--yellow);  border: 1px solid rgba(255,232,61,0.2); }
+    .c-green  { background: rgba(57,255,142,0.1);   color: var(--green);   border: 1px solid rgba(57,255,142,0.2); }
+    .c-purple { background: rgba(179,71,255,0.1);   color: var(--purple);  border: 1px solid rgba(179,71,255,0.2); }
+    .c-orange { background: rgba(255,107,53,0.1);   color: var(--orange);  border: 1px solid rgba(255,107,53,0.2); }
+
+    .icon-cyan   { background: rgba(0,229,255,0.15); }
+    .icon-mag    { background: rgba(255,45,155,0.15); }
+    .icon-yellow { background: rgba(255,232,61,0.15); }
+    .icon-green  { background: rgba(57,255,142,0.15); }
+    .icon-purple { background: rgba(179,71,255,0.15); }
+    .icon-orange { background: rgba(255,107,53,0.15); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #a0a0c0;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.3s;
+    }
+
+    .highlight-item:hover { border-color: var(--cyan); }
+
+    .highlight-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .highlight-text { font-size: 0.88rem; color: var(--text); }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-glow {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(0,229,255,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-sub {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .contact-link:hover { transform: translateY(-2px); }
+
+    .contact-link.email    { background: rgba(0,229,255,0.1); color: var(--cyan); border-color: rgba(0,229,255,0.2); }
+    .contact-link.phone    { background: rgba(57,255,142,0.1); color: var(--green); border-color: rgba(57,255,142,0.2); }
+    .contact-link.linkedin { background: rgba(179,71,255,0.1); color: var(--purple); border-color: rgba(179,71,255,0.2); }
+
+    .contact-link.email:hover    { box-shadow: 0 8px 30px rgba(0,229,255,0.2); }
+    .contact-link.phone:hover    { box-shadow: 0 8px 30px rgba(57,255,142,0.2); }
+    .contact-link.linkedin:hover { box-shadow: 0 8px 30px rgba(179,71,255,0.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span { color: var(--cyan); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,15,0.97); padding: 1.5rem; gap: 1.25rem; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AK</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="padding-top:0;max-width:100%;">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Available for new opportunities</div>
+      <h1 class="hero-name">
+        <span class="line-1">Ajithkumar</span>
+        <span class="line-2">Senthilkumar</span>
+      </h1>
+      <p class="hero-title">IT Support Engineer &nbsp;·&nbsp; Jr. System Administrator</p>
+      <p class="hero-desc">
+        3+ years delivering robust IT solutions across enterprise environments.
+        Specialising in endpoint security, Active Directory, and infrastructure reliability.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:ajithkumarsvrp@gmail.com" class="btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn-secondary">View Experience ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">Ticket Reduction</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">L1/L2</div>
+          <div class="stat-label">Support Level</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">SLA Compliance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">
+      <span class="section-tag">About Me</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <h2 class="section-title">Passionate about<br/><span style="color:var(--cyan)">IT infrastructure</span></h2>
+        <p>Adaptable IT professional transitioning into a Junior System Administrator role. I thrive in high-volume technical environments and pride myself on translating complex technical problems into clear, actionable solutions.</p>
+        <p>Based in Coimbatore, Tamil Nadu, India — I've supported clients ranging from enterprise software firms to national institutions like LIC of India.</p>
+        <p>Certified in IT Hardware & Networking from Entrust Technology Services, with a B.E. in Engineering from Anna University (2021).</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--cyan)"></div>
+          <span class="highlight-text">Windows 10/11 & RHEL 7/8/9 Administration</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--magenta)"></div>
+          <span class="highlight-text">Active Directory & Microsoft 365 Management</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--yellow)"></div>
+          <span class="highlight-text">CrowdStrike · Symantec · BitLocker Security</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--green)"></div>
+          <span class="highlight-text">VPN · LAN/WAN · TCP/IP · DNS · DHCP</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--purple)"></div>
+          <span class="highlight-text">ITSM Ticketing & SLA Compliance</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot" style="background:var(--orange)"></div>
+          <span class="highlight-text">Remote Support: TeamViewer, Quick Assist, VNC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">
+      <span class="section-tag">Experience</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div class="exp-role">Jr Executive IT</div>
+          <div class="exp-period">June 2025 – Present</div>
+        </div>
+        <div class="exp-company">ITC Infotech India Ltd &nbsp;·&nbsp; Coimbatore, TN</div>
+        <ul class="exp-bullets">
+          <li>Provided Level 1 & Level 2 technical support for hardware (PCs, laptops, printers) and enterprise software.</li>
+          <li>Investigated recurring failures to implement permanent fixes — reduced weekly ticket volume by <strong style="color:var(--cyan)">90%</strong>.</li>
+          <li>Managed user accounts, group policies, onboarding/offboarding via Active Directory and Microsoft 365.</li>
+          <li>Monitored server performance and network health using <strong style="color:var(--cyan)">NetApp</strong> and Peer Management Center.</li>
+          <li>Managed endpoint security with CrowdStrike, Symantec, BitLocker, and Zscaler; enforced patching compliance.</li>
+          <li>Maintained IT asset inventory and software licensing across the organisation.</li>
+          <li>Remote support for hybrid teams via Quick Assist, TeamViewer, and Microsoft Teams.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div class="exp-role">Desktop Support Engineer</div>
+          <div class="exp-period">Aug 2023 – Jun 2025</div>
+        </div>
+        <div class="exp-company">Dynacons Systems & Solutions Ltd &nbsp;·&nbsp; Pondicherry &nbsp;·&nbsp; <em>Client: LIC of India</em></div>
+        <ul class="exp-bullets">
+          <li>Diagnosed and resolved hardware, software, and network issues across desktops, laptops, and peripherals.</li>
+          <li>Maintained Windows and RHEL 7/8/9 OS environments with enterprise application compatibility.</li>
+          <li>Configured and managed user accounts and group policies via Active Directory.</li>
+          <li>Supported VPN connectivity, LAN/WAN setups, and basic network troubleshooting.</li>
+          <li>Implemented TrendMicro endpoint protection; ensured data protection standards compliance.</li>
+          <li>Performed regular patching and updates to mitigate vulnerabilities.</li>
+          <li>Remote support via VNC and Remote Desktop tools for distributed teams.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">
+      <span class="section-tag">Technical Skills</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-cyan">🎫</div>
+          <div class="skill-card-title">ITSM & Asset Management</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-cyan">HCTM</span>
+          <span class="tag c-cyan">ITSM</span>
+          <span class="tag c-cyan">Asset Explorer</span>
+          <span class="tag c-cyan">Software Licensing</span>
+          <span class="tag c-cyan">Onboarding/Offboarding</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-mag">🖥️</div>
+          <div class="skill-card-title">System Administration</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-mag">SCCM</span>
+          <span class="tag c-mag">Active Directory</span>
+          <span class="tag c-mag">PuTTY</span>
+          <span class="tag c-mag">Terminal</span>
+          <span class="tag c-mag">Clonezilla</span>
+          <span class="tag c-mag">WinSCP</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-yellow">🔒</div>
+          <div class="skill-card-title">Security & Endpoint</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-yellow">CrowdStrike</span>
+          <span class="tag c-yellow">Symantec EP</span>
+          <span class="tag c-yellow">TrendMicro</span>
+          <span class="tag c-yellow">BitLocker</span>
+          <span class="tag c-yellow">Forcepoint DLP</span>
+          <span class="tag c-yellow">Zscaler</span>
+          <span class="tag c-yellow">Microsoft MFA</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-green">🌐</div>
+          <div class="skill-card-title">Networking</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-green">TCP/IP</span>
+          <span class="tag c-green">DNS</span>
+          <span class="tag c-green">DHCP</span>
+          <span class="tag c-green">VPN</span>
+          <span class="tag c-green">LAN/WAN</span>
+          <span class="tag c-green">Wi-Fi</span>
+          <span class="tag c-green">Firewall</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-purple">📡</div>
+          <div class="skill-card-title">Remote Access & Support</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-purple">RDP</span>
+          <span class="tag c-purple">MSRA</span>
+          <span class="tag c-purple">VNC</span>
+          <span class="tag c-purple">UltraViewer</span>
+          <span class="tag c-purple">TeamViewer</span>
+          <span class="tag c-purple">Quick Assist</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-orange">💻</div>
+          <div class="skill-card-title">Operating Systems</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-orange">Windows 10</span>
+          <span class="tag c-orange">Windows 11</span>
+          <span class="tag c-orange">RHEL 7</span>
+          <span class="tag c-orange">RHEL 8</span>
+          <span class="tag c-orange">RHEL 9</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon icon-cyan">☁️</div>
+          <div class="skill-card-title">Cloud & Endpoint Mgmt</div>
+        </div>
+        <div class="skill-tags">
+          <span class="tag c-cyan">Microsoft Intune</span>
+          <span class="tag c-cyan">Microsoft 365</span>
+          <span class="tag c-cyan">Cloud RSA</span>
+          <span class="tag c-cyan">NetApp</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="max-width:900px;">
+    <div class="contact-card reveal">
+      <div class="contact-glow"></div>
+      <p class="section-tag" style="margin-bottom:0.75rem;">Contact</p>
+      <h2 class="contact-title">Let's Connect</h2>
+      <p class="contact-sub">Open to new opportunities, collaborations, and IT challenges. Drop a message!</p>
+      <div class="contact-links">
+        <a href="mailto:ajithkumarsvrp@gmail.com" class="contact-link email">
+          <span>✉️</span> ajithkumarsvrp@gmail.com
+        </a>
+        <a href="tel:+918220964878" class="contact-link phone">
+          <span>📞</span> +91 8220964878
+        </a>
+        <a href="https://www.linkedin.com/in/ajithkumar-s-52a10a192" target="_blank" class="contact-link linkedin">
+          <span>💼</span> LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed & built with ❤️ by <span>Ajithkumar Senthilkumar</span> &nbsp;·&nbsp; Villupuram, Tamil Nadu, India</p>
+  </footer>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 0.1 + 's';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
